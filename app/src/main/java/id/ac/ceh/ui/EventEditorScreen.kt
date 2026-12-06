@@ -69,6 +69,7 @@ internal fun EventEditorScreen(
             }
             OutlinedTextField(draft.title, { onDraft(draft.copy(title = it.take(120))) },
                 Modifier.fillMaxWidth().focusRequester(titleFocus), enabled = !busy, singleLine = true,
+                shape = MaterialTheme.shapes.small,
                 label = { Text(stringResource(R.string.event_title)) }, isError = issue == DraftIssue.Title,
                 supportingText = { if (issue == DraftIssue.Title) EditorError(R.string.required) },
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences))
@@ -86,6 +87,7 @@ internal fun EventEditorScreen(
             }
             OutlinedTextField(draft.description, { onDraft(draft.copy(description = it.take(3000))) },
                 Modifier.fillMaxWidth(), enabled = !busy, minLines = 2,
+                shape = MaterialTheme.shapes.small,
                 label = { Text(stringResource(R.string.description)) },
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences))
             Column(Modifier.bringIntoViewRequester(startView)) {
@@ -102,7 +104,8 @@ internal fun EventEditorScreen(
                 }
             }
             OutlinedTextField(draft.place, { onDraft(draft.copy(place = it.take(180))) }, Modifier.fillMaxWidth(),
-                enabled = !busy, singleLine = true, label = { Text(stringResource(R.string.place)) },
+                enabled = !busy, singleLine = true, shape = MaterialTheme.shapes.small,
+                label = { Text(stringResource(R.string.place)) },
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words))
             Column(Modifier.bringIntoViewRequester(coordinatesView)) {
                 EditorButton(stringResource(R.string.pick_map), !busy, onClick = onMap)
@@ -119,14 +122,15 @@ internal fun EventEditorScreen(
             }
             OutlinedTextField(draft.imageUrl, { onDraft(draft.copy(imageUrl = it.take(2048))) },
                 Modifier.fillMaxWidth().focusRequester(imageFocus), enabled = !busy, singleLine = true,
+                shape = MaterialTheme.shapes.small,
                 label = { Text(stringResource(R.string.image_url)) }, isError = issue == DraftIssue.Image,
                 supportingText = { if (issue == DraftIssue.Image) EditorError(R.string.invalid_url) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri))
             if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-            Button(onClick = onSubmit, enabled = !busy, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            Button(onClick = onSubmit, enabled = !busy, shape = MaterialTheme.shapes.small, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Text(stringResource(if (editing) R.string.submit else R.string.create))
             }
-            TextButton(onClick = onCancel, enabled = !busy, modifier = Modifier.heightIn(min = 48.dp)) {
+            TextButton(onClick = onCancel, enabled = !busy, shape = MaterialTheme.shapes.small, modifier = Modifier.heightIn(min = 48.dp)) {
                 Text(stringResource(R.string.map_cancel))
             }
         }
@@ -135,7 +139,7 @@ internal fun EventEditorScreen(
 
 @Composable
 private fun EditorButton(label: String, enabled: Boolean, onClick: () -> Unit) {
-    OutlinedButton(onClick = onClick, enabled = enabled, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+    OutlinedButton(onClick = onClick, enabled = enabled, shape = MaterialTheme.shapes.small, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
         Text(label)
     }
 }

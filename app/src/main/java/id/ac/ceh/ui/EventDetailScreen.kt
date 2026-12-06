@@ -35,17 +35,17 @@ internal fun EventDetailScreen(
                 Text(state.date, style = MaterialTheme.typography.bodyMedium)
                 state.place?.takeIf { it.isNotBlank() }?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
                 state.description?.takeIf { it.isNotBlank() }?.let { Text(it, style = MaterialTheme.typography.bodyLarge) }
-                OutlinedButton(onClick = onBookmark, enabled = !state.busy && state.personalActionsReady, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                OutlinedButton(onClick = onBookmark, enabled = !state.busy && state.personalActionsReady, shape = MaterialTheme.shapes.small, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                     Text(stringResource(if (state.bookmarked) R.string.unbookmark else R.string.bookmark))
                 }
-                Button(onClick = onRsvp, enabled = !state.busy && state.personalActionsReady, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                Button(onClick = onRsvp, enabled = !state.busy && state.personalActionsReady, shape = MaterialTheme.shapes.small, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                     Text(stringResource(if (state.attending) R.string.cancel_rsvp else R.string.rsvp))
                 }
                 if (state.isOwner) {
-                    OutlinedButton(onClick = onEdit, enabled = !state.busy, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                    OutlinedButton(onClick = onEdit, enabled = !state.busy, shape = MaterialTheme.shapes.small, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                         Text(stringResource(R.string.edit))
                     }
-                    TextButton(onClick = onDelete, enabled = !state.busy, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                    TextButton(onClick = onDelete, enabled = !state.busy, shape = MaterialTheme.shapes.small, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                         Text(stringResource(R.string.delete), color = if (state.busy) LocalContentColor.current else MaterialTheme.colorScheme.error)
                     }
                 }

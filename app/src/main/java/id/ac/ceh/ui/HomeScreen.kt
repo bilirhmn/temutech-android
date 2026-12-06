@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -11,7 +12,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -44,6 +47,7 @@ internal fun HomeScreen(
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(stringResource(R.string.home_headline), style = MaterialTheme.typography.titleLarge)
                     OutlinedTextField(state.query, onQuery, Modifier.fillMaxWidth(), singleLine = true,
+                        shape = MaterialTheme.shapes.small,
                         label = { Text(stringResource(R.string.search)) })
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         items(categories.size) { index ->
@@ -54,7 +58,8 @@ internal fun HomeScreen(
                     if (state.cities.isNotEmpty() || state.city.isNotEmpty() || state.hasOnline) {
                         var expanded by remember { mutableStateOf(false) }
                         Box {
-                            OutlinedButton(onClick = { expanded = true }, modifier = Modifier.heightIn(min = 48.dp)) {
+                            OutlinedButton(onClick = { expanded = true }, shape = MaterialTheme.shapes.small,
+                                modifier = Modifier.heightIn(min = 48.dp)) {
                                 Text(if (state.city.isEmpty()) stringResource(R.string.dicoding_all_cities)
                                     else if (state.city == DICODING_ONLINE) stringResource(R.string.dicoding_online)
                                     else stringResource(R.string.dicoding_city, state.city))
@@ -70,14 +75,17 @@ internal fun HomeScreen(
                             }
                         }
                     }
-                    OutlinedButton(onClick = onLocate, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                    OutlinedButton(onClick = onLocate, shape = MaterialTheme.shapes.small,
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                         Text(stringResource(if (state.hasLocation) R.string.nearby_active else R.string.nearby))
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(onClick = onImport, enabled = !state.busy, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
+                        OutlinedButton(onClick = onImport, enabled = !state.busy, shape = MaterialTheme.shapes.small,
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
                             Text(stringResource(R.string.dicoding_import))
                         }
-                        Button(onClick = onCreate, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
+                        Button(onClick = onCreate, shape = MaterialTheme.shapes.small,
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
                             Text(stringResource(R.string.create))
                         }
                     }
@@ -96,9 +104,11 @@ internal fun HomeScreen(
 
 @Composable
 internal fun EventListCard(row: HomeEventRow, onOpen: (Long) -> Unit) {
-    OutlinedCard(onClick = { onOpen(row.id) }, modifier = Modifier.fillMaxWidth()) {
+    // Concentric thumbnail radius: card 16dp - padding 12dp = 4dp.
+    val thumbShape = RoundedCornerShape(dimensionResource(R.dimen.hub_radius_nested_thumb))
+    OutlinedCard(onClick = { onOpen(row.id) }, shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            EventArtwork(row.imageUrl, Modifier.size(80.dp))
+            EventArtwork(row.imageUrl, Modifier.size(80.dp).clip(thumbShape))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(row.category, style = MaterialTheme.typography.labelSmall)
                 Text(row.title, style = MaterialTheme.typography.titleMedium)

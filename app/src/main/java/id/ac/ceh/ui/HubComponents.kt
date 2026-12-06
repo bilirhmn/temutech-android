@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -34,14 +35,16 @@ import id.ac.ceh.R
 @Composable
 internal fun HubButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     var focused by remember { mutableStateOf(false) }
-    val shape = MaterialTheme.shapes.small
+    val focusShape = MaterialTheme.shapes.small
+    // Concentric inner radius: 12dp focus ring - 4dp focus padding = 8dp.
+    val buttonShape = RoundedCornerShape(dimensionResource(R.dimen.hub_radius_nested_control))
     Button(
-        onClick = onClick, shape = shape,
+        onClick = onClick, shape = buttonShape,
         modifier = modifier
             .onFocusChanged { focused = it.isFocused }
             .border(dimensionResource(R.dimen.hub_focus_ring),
-                if (focused) MaterialTheme.colorScheme.primary else Color.Transparent, shape)
-            .padding(4.dp)
+                if (focused) MaterialTheme.colorScheme.primary else Color.Transparent, focusShape)
+            .padding(dimensionResource(R.dimen.hub_focus_padding))
             .heightIn(min = dimensionResource(R.dimen.hub_min_target)),
     ) { Text(label, textAlign = TextAlign.Center) }
 }
@@ -53,6 +56,8 @@ internal fun HubEventCard(
 ) {
     val colors = MaterialTheme.colorScheme
     var focused by remember { mutableStateOf(false) }
+    // Padding (16dp) == outer card radius (16dp): keep inner radii >= half of 16dp (8dp).
+    val nestedShape = RoundedCornerShape(dimensionResource(R.dimen.hub_radius_nested_control))
     OutlinedCard(
         shape = MaterialTheme.shapes.medium,
         border = BorderStroke(if (isSelected) 2.dp else 1.dp, colors.outline),
@@ -62,14 +67,14 @@ internal fun HubEventCard(
             Modifier.fillMaxWidth().padding(dimensionResource(R.dimen.hub_space_medium)),
             verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.hub_space_small)),
         ) {
-            Surface(shape = MaterialTheme.shapes.small, color = colors.secondaryContainer,
+            Surface(shape = nestedShape, color = colors.secondaryContainer,
                 contentColor = colors.onSecondaryContainer) {
                 Text(category, Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                     style = MaterialTheme.typography.labelSmall)
             }
             Text(title, style = MaterialTheme.typography.titleMedium, color = colors.onSurface)
             Text(metadata, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
-            OutlinedButton(onClick = onOpen, shape = MaterialTheme.shapes.small,
+            OutlinedButton(onClick = onOpen, shape = nestedShape,
                 border = BorderStroke(if (focused) 2.dp else 1.dp, if (focused) colors.primary else colors.outline),
                 modifier = Modifier.heightIn(min = dimensionResource(R.dimen.hub_min_target))
                     .onFocusChanged { focused = it.isFocused }) {

@@ -143,6 +143,7 @@ private fun AuthForm(
         enabled = enabled,
         isError = emailError,
         singleLine = true,
+        shape = MaterialTheme.shapes.small,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
         keyboardActions = KeyboardActions(onNext = { passwordFocus.requestFocus() }),
     )
@@ -154,6 +155,7 @@ private fun AuthForm(
         enabled = enabled,
         isError = passwordError,
         singleLine = true,
+        shape = MaterialTheme.shapes.small,
         visualTransformation = PasswordVisualTransformation(),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
         keyboardActions = KeyboardActions(onDone = { submit() }),
@@ -173,6 +175,7 @@ private fun AuthForm(
     Button(
         onClick = submit,
         enabled = enabled,
+        shape = MaterialTheme.shapes.small,
         modifier = Modifier.fillMaxWidth().heightIn(min = minTarget),
     ) {
         Text(action)
@@ -183,6 +186,7 @@ private fun AuthForm(
             register = !register
         },
         enabled = enabled,
+        shape = MaterialTheme.shapes.small,
         modifier = Modifier.fillMaxWidth().heightIn(min = minTarget),
     ) {
         Text(stringResource(if (register) R.string.cloud_auth_switch_to_login else R.string.cloud_auth_switch_to_register))

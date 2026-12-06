@@ -6,6 +6,9 @@
     <dimen name="hub_radius_control">12dp</dimen>
     <dimen name="hub_radius_card">16dp</dimen>
     <dimen name="hub_radius_dialog">24dp</dimen>
+    <dimen name="hub_radius_nested_control">8dp</dimen>
+    <dimen name="hub_radius_nested_thumb">4dp</dimen>
+    <dimen name="hub_focus_padding">4dp</dimen>
     <dimen name="hub_min_target">48dp</dimen>
     <dimen name="hub_focus_ring">2dp</dimen>
 </resources>

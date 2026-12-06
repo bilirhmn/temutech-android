@@ -115,7 +115,7 @@ private fun UnavailableMapScreen(events: List<MapEvent>, picking: Boolean, onBac
         if (picking) {
             item { Text(stringResource(R.string.map_unavailable_editor)) }
             item {
-                Button(onClick = onBack, modifier = Modifier.heightIn(min = 48.dp)) {
+                Button(onClick = onBack, shape = MaterialTheme.shapes.small, modifier = Modifier.heightIn(min = 48.dp)) {
                     Text(stringResource(R.string.map_back_editor))
                 }
             }
@@ -211,7 +211,7 @@ private fun EventMapScreen(
                         Button(onClick = {
                             val point = controller?.cameraPosition?.target ?: return@Button
                             validPoint(point.latitude, point.wrap().longitude)?.let(onPick)
-                        }) { Text(stringResource(R.string.map_use_point)) }
+                        }, shape = MaterialTheme.shapes.small) { Text(stringResource(R.string.map_use_point)) }
                     }
                 } else if (state.events.isNotEmpty()) {
                     TextButton(onClick = { showPlaces = true }) { Text(stringResource(R.string.map_list)) }

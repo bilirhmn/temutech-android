@@ -6,11 +6,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.OutlinedButton
@@ -101,22 +104,31 @@ internal fun ProfileScreen(
 @Composable
 private fun CloudProfile(state: CloudProfileState?, onReload: () -> Unit, onSave: (String) -> Unit) {
     var name by remember(state?.name) { mutableStateOf(state?.name.orEmpty()) }
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(R.string.cloud_profile_title), Modifier.semantics { heading() },
-            style = MaterialTheme.typography.titleMedium)
-        if (state == null || state.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-        if (state?.failed == true) {
-            Text(stringResource(R.string.cloud_profile_failed), Modifier.semantics { liveRegion = LiveRegionMode.Polite })
-            TextButton(onClick = onReload) { Text(stringResource(R.string.cloud_profile_retry)) }
-        } else if (!state?.name.isNullOrBlank() && state?.busy == false) {
-            Text(stringResource(R.string.cloud_profile_saved), Modifier.semantics { liveRegion = LiveRegionMode.Polite })
-        }
-        OutlinedTextField(name, { if (it.codePointCount(0, it.length) <= 80) name = it },
-            modifier = Modifier.fillMaxWidth(), singleLine = true, enabled = state?.busy == false,
-            label = { Text(stringResource(R.string.cloud_profile_name)) })
-        Button(onClick = { onSave(name.trim()) }, enabled = state?.busy == false && name.isNotBlank() && name.trim() != state.name,
-            modifier = Modifier.heightIn(min = 48.dp)) {
-            Text(stringResource(R.string.cloud_profile_save))
+    // Padding (16dp) == card radius (16dp): keep nested input (12dp) and button (8dp) >= half of 16dp.
+    val nestedButtonShape = RoundedCornerShape(dimensionResource(R.dimen.hub_radius_nested_control))
+    OutlinedCard(shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier.padding(dimensionResource(R.dimen.hub_space_medium)),
+            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.hub_space_small)),
+        ) {
+            Text(stringResource(R.string.cloud_profile_title), Modifier.semantics { heading() },
+                style = MaterialTheme.typography.titleMedium)
+            if (state == null || state.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+            if (state?.failed == true) {
+                Text(stringResource(R.string.cloud_profile_failed), Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                TextButton(onClick = onReload) { Text(stringResource(R.string.cloud_profile_retry)) }
+            } else if (!state?.name.isNullOrBlank() && state?.busy == false) {
+                Text(stringResource(R.string.cloud_profile_saved), Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+            }
+            OutlinedTextField(name, { if (it.codePointCount(0, it.length) <= 80) name = it },
+                modifier = Modifier.fillMaxWidth(), singleLine = true, enabled = state?.busy == false,
+                shape = MaterialTheme.shapes.small,
+                label = { Text(stringResource(R.string.cloud_profile_name)) })
+            Button(onClick = { onSave(name.trim()) }, enabled = state?.busy == false && name.isNotBlank() && name.trim() != state.name,
+                shape = nestedButtonShape,
+                modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.cloud_profile_save))
+            }
         }
     }
 }
